@@ -21,12 +21,14 @@ class HelloWorld {
 }
 ```
 **Define a Native Method**
+
 When you write a method in a programming language other than Java, you must include the keyword *native* as part of the method's definition within the Java class. The *native* keyword signals to the Java compiler that the function is a native language function.
 
 ```java
 public native void displayHelloWorld();
 ```
 **Load the Library**
+
 The native code is compiled as System specific shared library, which is ***.so*** in Linux and ***.dll*** in Windows and load it to the Java class required.
 The argument to ```System.loadLibrary``` is the shared library's name.
 The following static initializer from the HelloWorld class loads the appropriate library, named ***hello*** which will be displayed as ***libhello.so*** in the Linux filesystem.
@@ -49,6 +51,7 @@ In this step, we generate a header file (a .h file) from the HelloWorld Java cla
 $ javac -h . HelloWorld.java
 ```
 **The Function Definition**
+
 On a closer look in the header file
 ```c
 JNIEXPORT void JNICALL Java_HelloWorld_displayHelloWorld
