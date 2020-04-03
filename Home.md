@@ -89,6 +89,6 @@ To run the code simply run the Main class using your jre. Don't forget to specif
 ```shell
 $ java -Djava.library.path=. Main
 ```
-![](animatedGIF.gif)
+![](https://g.redditmedia.com/F2mSqRceNQbYdWhAaTo0xy4uR4QxQlBMRFYAn1xrKK4.gif?w=320&s=b2d1e56e82733371048a7e2b6d61b7f8)
 
 @pompeiifreckles
