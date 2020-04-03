@@ -82,9 +82,13 @@ gcc -I /usr/lib/jvm/java-13/include -I /usr/lib/jvm/java-13/include/linux -share
 ```
 We specify the include libraries because of libraries that are mentioned in the *HelloWorld.h* header file we generated, as ```#include"jni.h"```
 
-## Whooray !
+## Whooray! :tada:
 Now you can have advantages of native code and functionality of Java at same time.
+
 To run the code simply run the Main class using your jre. Don't forget to specify the java library path.
 ```shell
 $ java -Djava.library.path=. Main
 ```
+![](animatedGIF.gif)
+
+@pompeiifreckles
