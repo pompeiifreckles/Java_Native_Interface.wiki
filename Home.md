@@ -81,3 +81,10 @@ For compiling the C source file into shared library *(.so)* we use ```gcc``` on 
 gcc -I /usr/lib/jvm/java-13/include -I /usr/lib/jvm/java-13/include/linux -shared -fPIC -o libhello.so HelloWorldImp.c
 ```
 We specify the include libraries because of libraries that are mentioned in the *HelloWorld.h* header file we generated, as ```#include"jni.h"```
+
+## Whooray !
+Now you can have advantages of native code and functionality of Java at same time.
+To run the code simply run the Main class using your jre. Don't forget to specify the java library path.
+```shell
+$ java -Djava.library.path=. Main
+```
