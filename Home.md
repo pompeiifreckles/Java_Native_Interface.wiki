@@ -48,10 +48,36 @@ In this step, we generate a header file (a .h file) from the HelloWorld Java cla
 ```shell
 $ javac -h . HelloWorld.java
 ```
-### The Function Definition
+**The Function Definition**
 On a closer look in the header file
 ```c
 JNIEXPORT void JNICALL Java_HelloWorld_displayHelloWorld
   (JNIEnv *, jobject);
 ```
 ```JNIEXPORT void JNICALL Java_HelloWorld_displayHelloWorld``` is a function that provides the implementation to the native method of the ```HelloWorld``` class.
+
+###  Step 4: Write the Native Method Implementation 
+Now we can write the native implementation.
+The function that we write must have the same function signature as the one you generated with ```java -h``` into the HelloWorld.h file. The function signature generated for the HelloWorld class's ```displayHelloWorld``` native method looks like this:
+```c
+#include <jni.h>
+#include "HelloWorld.h"
+#include <stdio.h>
+
+JNIEXPORT void JNICALL 
+Java_HelloWorld_displayHelloWorld(JNIEnv *env, jobject obj) 
+{
+  printf("Hello world!\n");
+  return;
+}
+```
+###  Step 5: Create a Shared Library 
+Now we are ready to create the shared library for the function we wrote as an initializer at runtime.
+```java
+System.loadLibrary("hello");
+```
+For compiling the C source file into shared library *(.so)* we use ```gcc``` on Linux
+```shell
+gcc -I /usr/lib/jvm/java-13/include -I /usr/lib/jvm/java-13/include/linux -shared -fPIC -o libhello.so HelloWorldImp.c
+```
+We specify the include libraries because of libraries that are mentioned in the header file *(HelloWorld.h)* we generated as ```#include"jni.h"```
