@@ -42,3 +42,16 @@ Use the Java compiler to compile the Java class created in the previous step.
 ```shell
 $ javac Main.java HelloWorld.Java
 ``` 
+
+###  Step 3: Create the .h File
+In this step, we generate a header file (a .h file) from the HelloWorld Java class. The header file provides a function prototype for the implementation of the native method displayHelloWorld() defined in that class.
+```shell
+$ javac -h . HelloWorld.java
+```
+### The Function Definition
+On a closer look in the header file
+```c
+JNIEXPORT void JNICALL Java_HelloWorld_displayHelloWorld
+  (JNIEnv *, jobject);
+```
+```JNIEXPORT void JNICALL Java_HelloWorld_displayHelloWorld``` is a function that provides the implementation to the native method of the ```HelloWorld``` class.
